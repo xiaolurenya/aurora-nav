@@ -1,4 +1,4 @@
-# Aurora Nav —— NAS Docker Compose 部署（群晖 / 绿联 / 极空间 / 威联通 / 通用 Linux）
+# 星澜书签 —— NAS Docker Compose 部署（群晖 / 绿联 / 极空间 / 威联通 / 通用 Linux）
 # 用法：把本目录放到 NAS 的 docker 目录，然后执行  docker compose up -d
 services:
   aurora-nav:
