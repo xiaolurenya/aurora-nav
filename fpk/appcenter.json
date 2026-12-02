@@ -1,0 +1,10 @@
+{
+  "packageName": "com.xiaolu.xinglan",
+  "displayName": "星澜书签",
+  "maintainer": "小路人",
+  "distributor": "小路人",
+  "shortName": "xinglan",
+  "outputPrefix": "xinglan-appcenter",
+  "entryIdSuffix": ".Application",
+  "note": "开发者中心注册包名固定值；以后更新 FPK 必须读取本文件，禁止改成 aurora-nav 或其它临时名。"
+}
