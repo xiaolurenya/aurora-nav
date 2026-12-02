@@ -17,16 +17,13 @@
 
 ## 开发者中心填写
 
-- **注册包名**：`aurora-nav`（创建后不可改；与 `manifest.appname` / 桌面入口 ID / 数据目录 / 网关前缀一致，保证已装用户升级不丢数据）
-- **应用名称**：`星澜书签`；上传版本后平台会以 manifest 的 `display_name` 为准
-- **上传文件**：Release 里的 `aurora-nav.fpk` 或 `aurora-nav-v1.5.1-signed.fpk`（同一个签名包）
+- **注册包名**：`com.xiaolu.xinglan`（反向域名格式，创建后不可改；${''}fnpack 1.3.3 要求入口 ID `com.xiaolu.xinglan.Application` ≤ 32 字符）
+- **应用名称**：`星澜书签`
+- **上传文件**：`xinglan-appcenter-v1.5.1-signed.fpk`
+- 这个上架专用包内部 `appname` / `desktop_applaunchname` / `config/resource` / `privilege` / 容器名都对齐到新包名；网关公开路径用 `/app/xinglan`（官方要求公开路径避免点号）
+- 旧 `aurora-nav.fpk` 保留给已装本地版用户升级，不用于开发者中心创建的新应用
 
 注意：
 - 没放正式 `developer.crt` 时脚本会停止，不会用测试证书签名。
-- 现有 Release / GitHub 上的 FPK 已是官方签名包，可直接上传开发者中心；不要再用手写 tar 的未签名包。
-
-## 当前状态
-
-- 正式证书已导入：`fnOS Development: dev_86f885a9b8 (9366774807)`，签发机构 `fnOS App Center CA`，有效期至 2027-12-02。
-- 签名包应包含 `META-INF/developer.crt`、`META-INF/signature.json`、`META-INF/checksums.json`。
-- `fnpack cert status` 依赖 `HOME`；本项目脚本使用独立 `.fnpack-home`，不要用系统默认 HOME 查状态。
+- 上架专用包由 `scripts/pack-fpk-appcenter.sh` 生成；普通本地包由旧流程保留。
+- 现有镜像 `xiaoluya/aurora-nav:1.5.1` 已支持动态 `GATEWAY_PREFIX`，无需重新打镜像。
