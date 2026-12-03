@@ -6,8 +6,8 @@
   "shortName": "xinglan",
   "outputPrefix": "xinglan-appcenter",
   "entryIdSuffix": ".Application",
-  "note": "开发者中心注册包名固定值；以后更新 FPK 必须读取本文件，禁止改成 aurora-nav 或其它临时名。当前镜像仅支持 x86/amd64，platform 固定为 x86；上架包不挂载 docker.sock。",
-  "platform": "x86",
-  "socketReason": "开发者中心上架包不挂载 /var/run/docker.sock；后台一键更新不适用，请通过应用中心重新安装新 FPK 或导入新版本，数据卷保留。",
+  "note": "开发者中心注册包名固定值；以后更新 FPK 必须读取本文件，禁止改成 aurora-nav 或其它临时名。镜像提供 amd64+arm64 多架构，platform=all；上架包不挂载 docker.sock。",
+  "platform": "all",
+  "socketReason": "开发者中心上架包不挂载 /var/run/docker.sock；升级通过应用中心重新安装新 FPK 或导入新版本，数据卷保留。",
   "mountDockerSocket": false
 }
